@@ -1,112 +1,212 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+const SCREEN_WIDTH = Dimensions.get('window').width;
 
-export default function TabTwoScreen() {
+// Sample data for trends
+const TRENDING_STYLES = [
+  { id: 1, name: 'Summer Dresses', image: require('../../assets/images/img1.png') },
+  { id: 2, name: 'Casual Chic', image: require('../../assets/images/img2.png') },
+  { id: 3, name: 'Evening Wear', image: require('../../assets/images/img3.png') },
+];
+
+// Sample data for collections
+const COLLECTIONS = [
+  { id: 1, name: 'Party Wear', count: '2.5k+ Products' },
+  { id: 2, name: 'Office Fashion', count: '1.8k+ Products' },
+  { id: 3, name: 'Casual Wear', count: '3k+ Products' },
+  { id: 4, name: 'Designer Picks', count: '500+ Products' },
+];
+
+export default function ExploreScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <ScrollView style={styles.container}>
+      {/* Search Bar */}
+      <View style={styles.searchContainer}>
+        <View style={styles.searchBar}>
+          <Ionicons name="search" size={20} color="#666" />
+          <Text style={styles.searchText}>Search for brands & products</Text>
+        </View>
+      </View>
+
+      {/* Trending Styles */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Trending Styles</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          {TRENDING_STYLES.map((item) => (
+            <TouchableOpacity key={item.id} style={styles.trendingItem}>
+              <Image source={item.image} style={styles.trendingImage} contentFit="cover" />
+              <View style={styles.trendingOverlay}>
+                <Text style={styles.trendingText}>{item.name}</Text>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </View>
+
+      {/* Collections */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Popular Collections</Text>
+        <View style={styles.collectionsGrid}>
+          {COLLECTIONS.map((item) => (
+            <TouchableOpacity key={item.id} style={styles.collectionItem}>
+              <View>
+                <Text style={styles.collectionName}>{item.name}</Text>
+                <Text style={styles.collectionCount}>{item.count}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#666" />
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+
+      {/* New Arrivals */}
+      <View style={[styles.section, styles.newArrivalsSection]}>
+        <View style={styles.newArrivalsHeader}>
+          <Text style={styles.sectionTitle}>New Arrivals</Text>
+          <TouchableOpacity>
+            <Text style={styles.viewAllButton}>View All</Text>
+          </TouchableOpacity>
+        </View>
+        <TouchableOpacity style={styles.newArrivalsCard}>
+          <Image
+            source={require('../../assets/images/img2.png')}
+            style={styles.newArrivalsImage}
+            contentFit="cover"
+          />
+          <View style={styles.newArrivalsInfo}>
+            <Text style={styles.newArrivalsTitle}>Latest Collection 2023</Text>
+            <Text style={styles.newArrivalsDesc}>
+              Discover the newest trends and styles fresh off the runway
+            </Text>
+          </View>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
   },
-  titleContainer: {
+  searchContainer: {
+    padding: 16,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#f0f0f0',
+  },
+  searchBar: {
     flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#f5f5f5',
+    padding: 12,
+    borderRadius: 8,
     gap: 8,
+  },
+  searchText: {
+    color: '#666',
+    fontSize: 14,
+  },
+  section: {
+    padding: 16,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#333',
+    marginBottom: 16,
+  },
+  trendingItem: {
+    width: SCREEN_WIDTH * 0.7,
+    height: 200,
+    marginRight: 16,
+    borderRadius: 12,
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  trendingImage: {
+    width: '100%',
+    height: '100%',
+  },
+  trendingOverlay: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    padding: 16,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+  },
+  trendingText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  collectionsGrid: {
+    gap: 12,
+  },
+  collectionItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#f0f0f0',
+  },
+  collectionName: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#333',
+  },
+  collectionCount: {
+    fontSize: 13,
+    color: '#666',
+    marginTop: 4,
+  },
+  newArrivalsSection: {
+    backgroundColor: '#f8f8f8',
+  },
+  newArrivalsHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  viewAllButton: {
+    color: '#ff3f6c',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  newArrivalsCard: {
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  newArrivalsImage: {
+    width: '100%',
+    height: 200,
+  },
+  newArrivalsInfo: {
+    padding: 16,
+  },
+  newArrivalsTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#333',
+    marginBottom: 8,
+  },
+  newArrivalsDesc: {
+    fontSize: 14,
+    color: '#666',
+    lineHeight: 20,
   },
 });

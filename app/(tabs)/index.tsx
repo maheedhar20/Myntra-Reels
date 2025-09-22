@@ -1,98 +1,206 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 import { Link } from 'expo-router';
+import { Dimensions, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+const SCREEN_WIDTH = Dimensions.get('window').width;
+
+interface FeaturedProduct {
+  id: number;
+  source: any;  // Using source instead of image to match the usage
+  name: string;
+  price: string;
+}
+
+const FEATURED_PRODUCTS: FeaturedProduct[] = [
+  {
+    id: 1,
+    source: require('../../assets/images/img1.png'),
+    name: 'Elegant Summer Collection',
+    price: '₹999'
+  },
+  {
+    id: 2,
+    source: require('../../assets/images/img2.png'),
+    name: 'Casual Spring Style',
+    price: '₹1,199'
+  },
+  {
+    id: 3,
+    source: require('../../assets/images/img3.png'),
+    name: 'Designer Evening Wear',
+    price: '₹1,499'
+  },
+];
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
+    <ScrollView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
         <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+          source={require('../../assets/images/splash-icon.png')}
+          style={styles.logo}
+          contentFit="contain"
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Featured Section */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Featured Products</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.featuredScroll}>
+          {FEATURED_PRODUCTS.map((item) => (
+            <TouchableOpacity key={item.id} style={styles.featuredItem}>
+              <Image
+                source={item.source}
+                style={styles.featuredImage}
+                contentFit="cover"
+              />
+              <Text style={styles.featuredName}>{item.name}</Text>
+              <Text style={styles.featuredPrice}>Starting {item.price}</Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </View>
+
+      {/* Categories */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Shop By Category</Text>
+        <View style={styles.categoryGrid}>
+          {['Dresses', 'Tops', 'Accessories', 'Footwear'].map((category) => (
+            <TouchableOpacity key={category} style={styles.categoryItem}>
+              <View style={styles.categoryIcon}>
+                <Ionicons name="shirt-outline" size={24} color="#ff3f6c" />
+              </View>
+              <Text style={styles.categoryName}>{category}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+
+      {/* Reels Promotion */}
+      <Link href="/reels" style={styles.reelsPromo}>
+        <View style={styles.reelsPromoContent}>
+          <Ionicons name="play-circle" size={32} color="#fff" />
+          <Text style={styles.reelsPromoText}>Watch Fashion Reels</Text>
+          <Text style={styles.reelsPromoSubtext}>Shop directly from videos</Text>
+        </View>
+      </Link>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
   },
-  stepContainer: {
-    gap: 8,
+  header: {
+    height: 60,
+    backgroundColor: '#fff',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: '#f0f0f0',
+  },
+  logo: {
+    width: 120,
+    height: 40,
+  },
+  section: {
+    padding: 16,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#333',
+    marginBottom: 16,
+  },
+  featuredScroll: {
+    marginHorizontal: -16,
+    paddingHorizontal: 16,
+  },
+  featuredItem: {
+    width: SCREEN_WIDTH * 0.7,
+    marginRight: 16,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  featuredImage: {
+    width: '100%',
+    height: 200,
+    backgroundColor: '#f5f5f5',
+  },
+  featuredName: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#333',
+    padding: 12,
+    paddingBottom: 4,
+  },
+  featuredPrice: {
+    fontSize: 14,
+    color: '#ff3f6c',
+    fontWeight: '700',
+    padding: 12,
+    paddingTop: 0,
+  },
+  categoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 16,
+  },
+  categoryItem: {
+    width: (SCREEN_WIDTH - 48) / 2,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 16,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#f0f0f0',
+  },
+  categoryIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: '#fff5f7',
+    justifyContent: 'center',
+    alignItems: 'center',
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  categoryName: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#333',
+  },
+  reelsPromo: {
+    margin: 16,
+    marginTop: 0,
+    backgroundColor: '#ff3f6c',
+    borderRadius: 12,
+    overflow: 'hidden',
+  },
+  reelsPromoContent: {
+    padding: 20,
+    alignItems: 'center',
+  },
+  reelsPromoText: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: '700',
+    marginTop: 8,
+  },
+  reelsPromoSubtext: {
+    color: '#fff',
+    opacity: 0.9,
+    fontSize: 14,
+    marginTop: 4,
   },
 });
